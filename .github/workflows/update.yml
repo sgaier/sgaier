@@ -29,6 +29,9 @@ jobs:
       - run: node scripts/fetch-contributions.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - run: node scripts/fetch-repos.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: node scripts/build.mjs
       - name: Commit changes
         run: |
@@ -36,5 +39,5 @@ jobs:
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update contribution graphic'
+          git commit -m 'Update profile page'
           git push

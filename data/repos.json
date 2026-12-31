@@ -1,0 +1,93 @@
+{
+  "owner": "sgaier",
+  "public": 5,
+  "repos": [
+    {
+      "name": "TicTacToe_Exxo",
+      "languages": {
+        "Java": 8095
+      },
+      "commits": 8,
+      "tag": null,
+      "licence": null,
+      "topics": [],
+      "year": 2013
+    },
+    {
+      "name": "dokploy-cve-watch",
+      "languages": {
+        "Go": 363108,
+        "Shell": 10286,
+        "Dockerfile": 2569,
+        "Python": 1058
+      },
+      "commits": 11,
+      "tag": "v0.2.0",
+      "licence": "MIT",
+      "topics": [
+        "cve",
+        "docker",
+        "dokploy",
+        "notifications",
+        "security",
+        "self-hosted",
+        "trivy",
+        "vulnerability-scanner"
+      ],
+      "year": 2026
+    },
+    {
+      "name": "dokploy-doctor",
+      "languages": {
+        "Shell": 233764,
+        "Python": 12450,
+        "JavaScript": 1403,
+        "Dockerfile": 1120
+      },
+      "commits": 3,
+      "tag": "v0.1.0",
+      "licence": "MIT",
+      "topics": [
+        "bash",
+        "cve",
+        "docker-swarm",
+        "dokploy",
+        "hardening",
+        "security",
+        "self-hosted",
+        "traefik"
+      ],
+      "year": 2026
+    },
+    {
+      "name": "dokploy-rollout",
+      "languages": {
+        "JavaScript": 13801,
+        "Shell": 12702,
+        "Dockerfile": 2008
+      },
+      "commits": 3,
+      "tag": "v0.1.0",
+      "licence": "MIT",
+      "topics": [
+        "cloudflare-tunnel",
+        "dokploy",
+        "ghcr",
+        "github-actions",
+        "self-hosted-runner"
+      ],
+      "year": 2026
+    },
+    {
+      "name": "sgaier",
+      "languages": {
+        "JavaScript": 23796
+      },
+      "commits": null,
+      "tag": null,
+      "licence": null,
+      "topics": [],
+      "year": 2026
+    }
+  ]
+}
