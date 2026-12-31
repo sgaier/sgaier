@@ -1,5 +1,5 @@
 // The quiet parts of the page: numbers, languages, topics, merge box. Every picture has a wide and a phone layout.
-import { contributions, languages as shares, profile, repoCount } from './data.mjs'
+import { contributions, languages as shares, profile, repoCount, repoTopics } from './data.mjs'
 import { num, plural, shortDay } from './lib/words.mjs'
 import { n } from './lib/svg.mjs'
 import { COLUMN, PHONE, box, languageBar, med, mono, oct, sans, semi, two, width } from './ui.mjs'
@@ -66,7 +66,7 @@ export function topics(t, alt, side) {
   }
   const rowsOf = (layout) => arrange(layout).at(-1).row + 1, scale = PHONE / SIDE.w
   const h = Math.ceil(Math.max(SIDE.h, 56 + rowsOf(layouts.wide) * 30, (29 + rowsOf(layouts.narrow) * 26) / scale))
-  const draw = (layout, rows) => semi('Topics', layout.x, 17, 16, t.fg) + arrange(layout, profile.topics, rows).map((p) => {
+  const draw = (layout, rows) => semi('Topics', layout.x, 17, 16, t.fg) + arrange(layout, repoTopics, rows).map((p) => {
     const x = layout.x + p.x, y = layout.y + p.row * layout.lead
     return `<rect x="${n(x)}" y="${y}" width="${n(p.w)}" height="22" rx="11" fill="${t.topic}"/>${med(p.label, x + 10, y + 15.2, 12, t.link)}`
   }).join('')

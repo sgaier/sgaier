@@ -1,6 +1,6 @@
 // The cards of the pinned projects: mark, name and text, a scene that shows what the project does, and facts about the repository
 import MARKS from './lib/marks.json' with { type: 'json' } // the logos of the tools, as in their repositories: [colour, path, width of the outline]
-import { colorOf, profile } from './data.mjs'
+import { colorOf, repoTopics } from './data.mjs'
 import { num, plural } from './lib/words.mjs'
 import { n } from './lib/svg.mjs'
 import { stop } from './lib/log.mjs'
@@ -42,8 +42,8 @@ export const CARD = { w: 420, h: 272 }
 /** project = { id, name, text, motto, url, repo }, see data.mjs. repo is missing if the project is not a repository of the account. */
 export function card(t, project, alt, side) {
   const repo = project.repo ?? {}, name = repo.name ?? project.name, language = Object.keys(repo.languages ?? {})[0], scene = sceneOf(project)
-  // In the corner: the first topic of the profile that the repository has, or else the year of its last commit
-  const topic = profile.topics.find((label) => repo.topics?.includes(label)), label = topic ?? String(repo.year ?? '')
+  // In the corner: the first topic from profile.json that the repository has, or else the year of its last commit
+  const topic = repoTopics.find((label) => repo.topics?.includes(label)), label = topic ?? String(repo.year ?? '')
   const draw = (x, w, big) => {
     const pad = big ? 16 : 12, left = x + pad, right = x + w - pad, h = big ? 256 : 191, column = left + (big ? GRID.wide : GRID.narrow).text
     const out = [box(x, 0, w, h, t), tile(t, project, left, big ? 17 : 10, big ? 48 : 24)]

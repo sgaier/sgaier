@@ -126,7 +126,7 @@ const SCENES = {
     },
   },
 
-  // The 19 checks in the order of the README, with the result of a real server
+  // The 19 checks in the order of the README, with the result that is printed there. It comes from a test server.
   doctor: {
     alt: '19 checks on a Dokploy server: 3 critical, 4 warning, 1 info, 11 ok. auth-secret, etc-dokploy-perms and traefik-version, each with its fix.',
     draw(t, x, y, w, big) {

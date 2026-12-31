@@ -48,6 +48,13 @@ export const projects = profile.projects.map((p) => ({ ...p, repo: repoOf(p.url)
   return p.repo !== null
 })
 
+/** The topics from profile.json that a public repository really has */
+export const repoTopics = profile.topics.filter((topic) => {
+  const found = github.repos.some((r) => r.topics?.includes(topic))
+  if (!found) warn(`Topic "${topic}" is left out: no public repository in data/repos.json has it.`)
+  return found
+})
+
 export const colorOf = (language) => COLORS[language] ?? '#8b949e'
 /** { Go: bytes, ... } -> { total, rows: [{ name, bytes, share, color }, ...] }, largest first. More than six: the small ones become "Other", as on GitHub. */
 export function sharesOf(bytes) {

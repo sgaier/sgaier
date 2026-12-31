@@ -1,5 +1,6 @@
 // Reads the public repositories of the owner from GitHub and writes data/repos.json. Works with and without GITHUB_TOKEN.
-// If GitHub does not answer as expected, the file of the last run stays, the job shows a warning and goes on.
+// If GitHub does not answer as expected, the job shows a warning and goes on with what the last run found. Only repositories
+// in the list of today are written, so one that is private by now is gone, even if the facts about another cannot be read.
 import fs from 'node:fs'
 import { warn } from './lib/log.mjs'
 
@@ -64,12 +65,24 @@ async function describe(repo) {
   }
 }
 
+const reason = (e) => [e.message, e.cause?.message].filter(Boolean).join(', ')
+/** The repositories of the last run */
+function lastRun() {
+  try { return JSON.parse(fs.readFileSync(FILE, 'utf8')).repos ?? [] } catch { return [] }
+}
+
 try {
-  const open = await listRepos(), repos = []
-  for (const repo of open) if (repo.fork === false) repos.push(await describe(repo))
+  const open = await listRepos(), before = lastRun(), repos = []
+  for (const repo of open.filter((r) => r.fork === false)) {
+    const facts = await describe(repo).catch((e) => {
+      warn(`No new facts about ${repo.name}: ${reason(e)}`)
+      return before.find((r) => r.name === repo.name)
+    })
+    if (facts) repos.push(facts)
+  }
   expect(repos.some((r) => Object.keys(r.languages).length), 'no languages at all')
   fs.writeFileSync(FILE, JSON.stringify({ owner, public: open.length, repos }, null, 2) + '\n')
   console.log(`${open.length} public repositories, ${repos.length} without forks`)
 } catch (e) {
-  warn(`data/repos.json stays as it is: ${[e.message, e.cause?.message].filter(Boolean).join(', ')}`)
+  warn(`data/repos.json stays as it is: ${reason(e)}`)
 }

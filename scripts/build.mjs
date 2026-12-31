@@ -6,7 +6,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { contributions, languages as shares, profile, projects, repoCount } from './data.mjs'
+import { contributions, languages as shares, profile, projects, repoCount, repoTopics } from './data.mjs'
 import { calendar } from './calendar.mjs'
 import { SIDE, languages, merge, numbers, topics } from './blocks.mjs'
 import { CARD, card, describe } from './cards.mjs'
@@ -24,7 +24,7 @@ const alt = {
   calendar: `${headline} ${site}, ${list(profile.languages)}, coding in public since ${since}. ${count(total, 'contribution')} in the last year, shown as the contribution calendar that stands up into a green city.`,
   numbers: `${count(streak, 'day')} in a row. ${best ? `Best day: ${count(best.count, 'contribution')} on ${shortDay(best.date)}. ` : ''}${count(active, 'active day')} in 12 weeks. ${count(repoCount, 'public repository', 'public repositories')}.`,
   languages: `Languages of my public code, ${num(Math.round(shares.total / 1000))} KB: ${shares.rows.map((l) => `${l.name} ${l.share}`).join(', ')}.`,
-  topics: `Tools: ${tools.join(', ')}.${profile.topics.length ? ` Topics of my repositories: ${profile.topics.join(', ')}.` : ''}`,
+  topics: `Tools: ${tools.join(', ')}.${repoTopics.length ? ` Topics of my repositories: ${repoTopics.join(', ')}.` : ''}`,
   merge: `All checks have passed. Visit ${site}.`,
 }
 
