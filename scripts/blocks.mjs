@@ -2,7 +2,7 @@
 import { contributions, languages as shares, profile, repoCount } from './data.mjs'
 import { num, plural, shortDay } from './lib/words.mjs'
 import { n } from './lib/svg.mjs'
-import { COLUMN, PHONE, box, med, mono, oct, sans, semi, two, width } from './ui.mjs'
+import { COLUMN, PHONE, box, languageBar, med, mono, oct, sans, semi, two, width } from './ui.mjs'
 
 // ---------------------------------------------------------------- numbers, the lower end of the box around the calendar
 export function numbers(t, alt) {
@@ -33,18 +33,9 @@ export const SIDE = { w: 420, h: 146 }
 const leftEdge = (side) => (side === 'l' ? 0 : 8)
 
 export function languages(t, alt, side) {
-  const { rows, total } = shares, gap = 2
+  const { rows, total } = shares
   const draw = (x, w, { y, lead }) => {
-    const out = [semi('Languages', x, 17, 16, t.fg), sans(`${num(Math.round(total / 1000))} KB of public code`, x + w, 17, 12, t.mut, { anchor: 'end' })]
-    // The bar: small parts get at least 3 px, taken from the largest one
-    const room = w - gap * (rows.length - 1), parts = rows.map(({ bytes }) => Math.max(3, bytes / total * room))
-    parts[0] -= parts.reduce((a, b) => a + b) - room
-    let at = x
-    parts.forEach((part, i) => {
-      const a = i === 0 ? 4 : 0, b = i === parts.length - 1 ? 3 : 0, straight = part - a - b // round ends
-      out.push(`<path d="M${n(at + a)} 32h${n(straight)}${b ? `a${b} 4 0 0 1 0 8` : 'v8'}h${n(-straight)}${a ? `a${a} 4 0 0 1 0 -8` : 'v-8'}z" fill="${rows[i].color}"/>`)
-      at += part + gap
-    })
+    const out = [semi('Languages', x, 17, 16, t.fg), sans(`${num(Math.round(total / 1000))} KB of public code`, x + w, 17, 12, t.mut, { anchor: 'end' }), languageBar(rows, x, 32, w)]
     rows.forEach(({ name, share, color }, i) => {
       const left = x + (i % 2) * (w / 2), line = y + Math.floor(i / 2) * lead
       out.push(`<circle cx="${n(left + 5)}" cy="${line - 4}" r="4" fill="${color}"/>`, semi(name, left + 16, line, 12, t.fg), sans(share, left + 16 + width(name, 'semi', 12) + 5, line, 12, t.mut))

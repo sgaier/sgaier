@@ -24,13 +24,14 @@ profile.projects.forEach((p, i) => {
   need(!taken.has(p.id), `the "id" "${p.id}" is already in use, please take another one.`)
   taken.add(p.id)
   need(isText(p.name) && isText(p.text), `project "${p.id}" needs a "name" and a "text".`)
+  need(p.motto === undefined || isText(p.motto), `the "motto" of project "${p.id}" has to be a text.`)
   need(p.url === undefined || /^https:\/\/[^\s"]+$/.test(p.url), `the "url" of project "${p.id}" has to start with https://.`)
 })
 
 // ---------------------------------------------------------------- data/repos.json, written by fetch-repos.mjs
 const github = read('repos.json')
 const isRepo = (r) => isText(r?.name) && Object.values(r.languages ?? {}).every(isCount)
-if (!isText(github.owner) || !isCount(github.public) || !Array.isArray(github.repos) || !github.repos.every(isRepo)) stop('data/repos.json is not complete. "node scripts/fetch-repos.mjs" writes a new one.')
+if (!isText(github.owner) || !isCount(github.public) || !Array.isArray(github.repos) || !github.repos.every(isRepo) || github.repos.length > github.public) stop('data/repos.json is not complete. "node scripts/fetch-repos.mjs" writes a new one.')
 /** Number of public repositories */
 export const repoCount = github.public
 
@@ -41,22 +42,26 @@ function repoOf(url = '') {
   if (!name || ![github.owner, profile.login].some((login) => same(login, owner))) return undefined
   return github.repos.find((r) => same(r.name, name)) ?? null
 }
-/** The pinned projects: { id, name, text, url } from profile.json, and repo = { name, languages, commits, tag, licence, topics, year } if GitHub has it */
+/** The pinned projects: { id, name, text, motto, url } from profile.json, and repo = { name, languages, commits, tag, licence, topics, year } if GitHub has it */
 export const projects = profile.projects.map((p) => ({ ...p, repo: repoOf(p.url) })).filter((p) => {
   if (p.repo === null) warn(`Project "${p.id}" is left out: ${p.url} is not among the public repositories in data/repos.json. Private repositories and forks are never shown.`)
   return p.repo !== null
 })
 
-/** Share of each language in all public repositories: { name, bytes, share, color }. More than six: the small ones become "Other", as on GitHub. */
 export const colorOf = (language) => COLORS[language] ?? '#8b949e'
+/** { Go: bytes, ... } -> { total, rows: [{ name, bytes, share, color }, ...] }, largest first. More than six: the small ones become "Other", as on GitHub. */
+export function sharesOf(bytes) {
+  const total = Object.values(bytes).reduce((a, b) => a + b, 0)
+  let rows = Object.entries(bytes).filter(([, v]) => v && v / total >= .0005).sort((a, b) => b[1] - a[1])
+  if (rows.length > 6) rows = [...rows.slice(0, 5), ['Other', rows.slice(5).reduce((sum, [, v]) => sum + v, 0)]]
+  return { total, rows: rows.map(([name, v]) => ({ name, bytes: v, share: (v / total * 100).toFixed(1).replace('100.0', '100') + '%', color: colorOf(name) })) }
+}
+/** Shares of the languages in all public repositories */
 export const languages = (() => {
   const sum = {}
-  for (const repo of github.repos) for (const [name, bytes] of Object.entries(repo.languages)) sum[name] = (sum[name] || 0) + bytes
-  const total = Object.values(sum).reduce((a, b) => a + b, 0)
-  if (!total) stop('data/repos.json has no languages.')
-  let rows = Object.entries(sum).filter(([, bytes]) => bytes / total >= .0005).sort((a, b) => b[1] - a[1])
-  if (rows.length > 6) rows = [...rows.slice(0, 5), ['Other', rows.slice(5).reduce((a, [, bytes]) => a + bytes, 0)]]
-  return { total, rows: rows.map(([name, bytes]) => ({ name, bytes, share: (bytes / total * 100).toFixed(1) + '%', color: colorOf(name) })) }
+  for (const repo of github.repos) for (const [name, bytes] of Object.entries(repo.languages ?? {})) sum[name] = (sum[name] || 0) + bytes
+  const shares = sharesOf(sum)
+  return shares.total ? shares : stop('data/repos.json has no languages.')
 })()
 
 // ---------------------------------------------------------------- data/contributions.json, written by fetch-contributions.mjs

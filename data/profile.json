@@ -9,18 +9,21 @@
       "id": "rollout",
       "name": "dokploy-rollout",
       "text": "Deploys to Dokploy from GitHub Actions. Green means your site runs the new version.",
+      "motto": "green means live",
       "url": "https://github.com/sgaier/dokploy-rollout"
     },
     {
       "id": "cve-watch",
       "name": "dokploy-cve-watch",
       "text": "Tells you which Dokploy service runs an image with an exploited or fixable critical CVE.",
+      "motto": "quiet until it matters",
       "url": "https://github.com/sgaier/dokploy-cve-watch"
     },
     {
       "id": "doctor",
       "name": "dokploy-doctor",
       "text": "Read-only health and security check for the server that runs Dokploy.",
+      "motto": "changes nothing",
       "url": "https://github.com/sgaier/dokploy-doctor"
     },
     {

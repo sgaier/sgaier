@@ -11,20 +11,24 @@ export const PHONE = 310
 
 export const THEMES = {
   dark: {
-    name: 'dark', page: '#0d1117', panel: '#151b23', line: '#3d444d', fg: '#f0f6fc', mut: '#9198a1',
-    link: '#4493f8', green: '#3fb950', solid: '#238636', topic: '#121d2f',
+    name: 'dark', page: '#0d1117', panel: '#151b23', line: '#3d444d', soft: '#2a313c', fg: '#f0f6fc', mut: '#9198a1',
+    link: '#4493f8', green: '#3fb950', amber: '#d29922', red: '#f85149', topic: '#121d2f',
+    solid: '#238636', wait: '#d29922', stop: '#da3633', // surfaces: done, in progress, failed
     tip: '#3d444d', tipFg: '#f0f6fc',
     level: ['#151b23', '#033a16', '#196c2e', '#2ea043', '#56d364'], // squares of the calendar, from none to many contributions
     rim: '#1c232c', // around empty squares
     dusk: '#02060c', wall: [.62, .36], floor: [.42, .34], // colour of the shadow, how light the two walls and their floors are
+    tile: ['#181d20', '#2d3539'], motto: '#b2bb50', // behind the mark of a project and around it, the words at the end of its card
   },
   light: {
-    name: 'light', page: '#ffffff', panel: '#f6f8fa', line: '#d1d9e0', fg: '#1f2328', mut: '#59636e',
-    link: '#0969da', green: '#1a7f37', solid: '#1f883d', topic: '#ddf4ff',
+    name: 'light', page: '#ffffff', panel: '#f6f8fa', line: '#d1d9e0', soft: '#e6eaef', fg: '#1f2328', mut: '#59636e',
+    link: '#0969da', green: '#1a7f37', amber: '#9a6700', red: '#d1242f', topic: '#ddf4ff',
+    solid: '#1f883d', wait: '#bf8700', stop: '#cf222e',
     tip: '#25292e', tipFg: '#ffffff',
     level: ['#eff2f5', '#aceebb', '#4ac26b', '#2da44e', '#116329'],
     rim: '#e4e8ec',
     dusk: '#0a2413', wall: [.86, .68], lamp: '#ffffff', floor: [.17, .12],
+    tile: ['#fdfbf4', '#e2ddcd'], motto: '#527320',
   },
 }
 
@@ -70,6 +74,13 @@ export function wrap(text, max, font, size) {
   }
   return line ? [...lines, line] : lines
 }
+/** The text, or as much of it as fits, with "…" at the end */
+export function fit(text, max, font, size) {
+  if (width(text, font, size) <= max) return text
+  const chars = [...text]
+  while (chars.length && width(chars.join('') + '…', font, size) > max) chars.pop()
+  return chars.join('') + '…'
+}
 
 /** The same path with relative coordinates, which is shorter. The shapes only use M L H V Q C Z and whole numbers. */
 function shorten(path) {
@@ -103,6 +114,19 @@ export function oct(name, x, y, size, fill) {
 }
 /** Rounded box with a border of 1 px */
 export const box = (x, y, w, h, t, a = {}) => `<rect x="${n(x + .5)}" y="${n(y + .5)}" width="${n(w - 1)}" height="${n(h - 1)}"${attrs({ rx: 6, fill: t.page, stroke: t.line, ...a })}/>`
+
+/** The bar of languages: 8 px high, round ends, rows from data.mjs. Small parts get at least 3 px, taken from the largest one. */
+export function languageBar(rows, x, y, w) {
+  const gap = 2, room = w - gap * (rows.length - 1), total = rows.reduce((sum, { bytes }) => sum + bytes, 0)
+  const parts = rows.map(({ bytes }) => Math.max(3, bytes / total * room))
+  parts[0] -= parts.reduce((a, b) => a + b) - room
+  let at = x
+  return parts.map((part, i) => {
+    const a = i === 0 ? 4 : 0, b = i === parts.length - 1 ? 3 : 0, straight = part - a - b, left = at
+    at += part + gap
+    return `<path d="M${n(left + a)} ${n(y)}h${n(straight)}${b ? `a${b} 4 0 0 1 0 8` : 'v8'}h${n(-straight)}${a ? `a${a} 4 0 0 1 0 -8` : 'v-8'}z" fill="${rows[i].color}"/>`
+  }).join('')
+}
 
 /**
  * One picture with two layouts: wide, and narrow for phones, which is drawn PHONE px wide and scaled up. The picture shows the
