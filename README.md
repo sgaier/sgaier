@@ -26,4 +26,4 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/from-dark.svg"><img src="assets/from-light.svg" alt="} from '~/toolbox'" width="168"></picture>
 </p>
 
-<p align="center"><img src="assets/contributions-dark.svg" alt="271 contributions in the last 12 months. Best day of the last 12 weeks: 48 on Dec 25. 9 days in a row. The last 12 weeks: one green dot per active day, larger on busier days, a red g for the best day." width="828"></p>
+<p align="center"><img src="assets/contributions-dark.svg" alt="272 contributions in the last 12 months. Best day of the last 12 weeks: 48 on Dec 25. 9 days in a row. The last 12 weeks: one green dot per active day, larger on busier days, a red g for the best day." width="828"></p>
