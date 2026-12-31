@@ -1,111 +1,35 @@
 {
   "login": "sgaier",
-  "name": "Stefan Gaier",
-  "tagline": "Web apps, websites and Discord bots.",
-  "intro": "I build web apps, websites and Discord bots, mostly in TypeScript.",
+  "site": "gaier.net",
   "since": 2013,
+  "headline": "I build web apps, websites and Discord bots.",
+  "languages": ["TypeScript", "Go", "Bash"],
   "projects": [
     {
       "id": "rollout",
       "name": "dokploy-rollout",
       "text": "Deploys to Dokploy from GitHub Actions. Green means your site runs the new version.",
-      "stack": [
-        "GitHub Actions",
-        "JavaScript"
-      ],
-      "icons": [
-        "githubactions",
-        "javascript"
-      ],
-      "url": "https://github.com/sgaier/dokploy-rollout",
-      "tag": "Open source"
+      "url": "https://github.com/sgaier/dokploy-rollout"
     },
     {
       "id": "cve-watch",
       "name": "dokploy-cve-watch",
       "text": "Tells you which Dokploy service runs an image with an exploited or fixable critical CVE.",
-      "stack": [
-        "Go",
-        "Docker"
-      ],
-      "icons": [
-        "go",
-        "docker"
-      ],
-      "url": "https://github.com/sgaier/dokploy-cve-watch",
-      "tag": "Open source"
+      "url": "https://github.com/sgaier/dokploy-cve-watch"
     },
     {
       "id": "doctor",
       "name": "dokploy-doctor",
       "text": "Read-only health and security check for the server that runs Dokploy.",
-      "stack": [
-        "Bash"
-      ],
-      "icons": [
-        "gnubash"
-      ],
-      "url": "https://github.com/sgaier/dokploy-doctor",
-      "tag": "Open source"
+      "url": "https://github.com/sgaier/dokploy-doctor"
     },
     {
       "id": "tictactoe",
       "name": "TicTacToe",
       "text": "Where it started: my first game, written in Java.",
-      "stack": [
-        "Java",
-        "2013"
-      ],
-      "icons": [
-        "openjdk"
-      ],
-      "url": "https://github.com/sgaier/TicTacToe_Exxo",
-      "tag": "Since 2013"
+      "url": "https://github.com/sgaier/TicTacToe_Exxo"
     }
   ],
-  "tools": [
-    [
-      "typescript",
-      "TypeScript"
-    ],
-    [
-      "svelte",
-      "Svelte"
-    ],
-    [
-      "nextdotjs",
-      "Next.js"
-    ],
-    [
-      "astro",
-      "Astro"
-    ],
-    [
-      "react",
-      "React"
-    ],
-    [
-      "nodedotjs",
-      "Node.js"
-    ],
-    [
-      "tailwindcss",
-      "Tailwind CSS"
-    ],
-    [
-      "postgresql",
-      "PostgreSQL"
-    ],
-    [
-      "docker",
-      "Docker"
-    ],
-    [
-      "discord",
-      "Discord"
-    ]
-  ],
-  "brand": "*gaier*.net",
-  "site": "gaier.net",
-  "boxes": "dark"
+  "tools": ["TypeScript", "Svelte", "Next.js", "Astro", "React", "Node.js", "Tailwind CSS", "PostgreSQL", "Docker", "Discord"],
+  "topics": ["dokploy", "docker-swarm", "cve", "cloudflare-tunnel", "ghcr"]
 }
