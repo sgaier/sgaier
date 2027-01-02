@@ -1,6 +1,6 @@
 {
   "owner": "sgaier",
-  "public": 5,
+  "public": 6,
   "repos": [
     {
       "name": "TicTacToe_Exxo",
@@ -87,7 +87,7 @@
       "tag": null,
       "licence": null,
       "topics": [],
-      "year": 2026
+      "year": 2027
     }
   ]
 }
